@@ -1,0 +1,73 @@
+GET http://127.0.0.1:8000/api/crypto/
+
+###
+POST http://127.0.0.1:8000/api/crypto/watchlist/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzg5MzEyMzI4LCJpYXQiOjE3ODkzMTA1MjgsImp0aSI6IjAwMjQ4YTFiNDJmMjRkM2M4M2YzNGY5MjMxODIxMjZkIiwidXNlcl9pZCI6IjMifQ.ulyN1udyPyP1GtIz2OhViNH0WdWzFztycs1K8K_P-Yg
+
+{
+    "coin_id": "bitcoin",
+    "coin_name": "Bitcoin",
+    "symbol": "BTC"
+}
+
+
+###
+
+GET http://127.0.0.1:8000/api/crypto/watchlist/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzg5MzEyMzI4LCJpYXQiOjE3ODkzMTA1MjgsImp0aSI6IjAwMjQ4YTFiNDJmMjRkM2M4M2YzNGY5MjMxODIxMjZkIiwidXNlcl9pZCI6IjMifQ.ulyN1udyPyP1GtIz2OhViNH0WdWzFztycs1K8K_P-Yg
+
+###
+
+GET http://127.0.0.1:8000/api/crypto/watchlist/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzg5MzEyMzI4LCJpYXQiOjE3ODkzMTA1MjgsImp0aSI6IjAwMjQ4YTFiNDJmMjRkM2M4M2YzNGY5MjMxODIxMjZkIiwidXNlcl9pZCI6IjMifQ.ulyN1udyPyP1GtIz2OhViNH0WdWzFztycs1K8K_P-Yg
+
+###
+
+DELETE http://127.0.0.1:8000/api/crypto/watchlist/1/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzg5MzEyMzI4LCJpYXQiOjE3ODkzMTA1MjgsImp0aSI6IjAwMjQ4YTFiNDJmMjRkM2M4M2YzNGY5MjMxODIxMjZkIiwidXNlcl9pZCI6IjMifQ.ulyN1udyPyP1GtIz2OhViNH0WdWzFztycs1K8K_P-Yg
+
+###
+POST http://127.0.0.1:8000/api/crypto/watchlist/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzg5MzEyMzI4LCJpYXQiOjE3ODkzMTA1MjgsImp0aSI6IjAwMjQ4YTFiNDJmMjRkM2M4M2YzNGY5MjMxODIxMjZkIiwidXNlcl9pZCI6IjMifQ.ulyN1udyPyP1GtIz2OhViNH0WdWzFztycs1K8K_P-Yg
+
+{
+    "coin_id": "bitcoin",
+    "coin_name": "Bitcoin",
+    "symbol": "BTC"
+}
+
+###
+
+POST http://127.0.0.1:8000/api/crypto/watchlist/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzg5MzEyMzI4LCJpYXQiOjE3ODkzMTA1MjgsImp0aSI6IjAwMjQ4YTFiNDJmMjRkM2M4M2YzNGY5MjMxODIxMjZkIiwidXNlcl9pZCI6IjMifQ.ulyN1udyPyP1GtIz2OhViNH0WdWzFztycs1K8K_P-Yg
+
+{
+    "coin_id": "bitcoin",
+    "coin_name": "Bitcoin",
+    "symbol": "BTC"
+}
+
+### Watchlist with Live Prices
+GET http://127.0.0.1:8000/api/crypto/watchlist/
+Authorization: BearereyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzg5Mzk2MzE0LCJpYXQiOjE3ODkzOTQ1MTQsImp0aSI6ImYwYTc0ODkxMDIxYTQ1OTI4MTY4N2VlYTYxY2Y3ZTFkIiwidXNlcl9pZCI6IjMifQ.Gji94xnHo7rg7jf6FKLa5LGG8nAsaOI7-KpQhneiQvE
+
+
+### Watchlist with Live Prices
+GET http://127.0.0.1:8000/api/crypto/watchlist/
+Authorization: BearereyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzg5Mzk2MzE0LCJpYXQiOjE3ODkzOTQ1MTQsImp0aSI6ImYwYTc0ODkxMDIxYTQ1OTI4MTY4N2VlYTYxY2Y3ZTFkIiwidXNlcl9pZCI6IjMifQ.Gji94xnHo7rg7jf6FKLa5LGG8nAsaOI7-KpQhneiQvE
+
+### Login
+POST http://127.0.0.1:8000/api/users/login/
+Content-Type: application/json
+
+{
+    "username": "Pruthvik",
+    "password": "Test@123"
+}
+
+### Watchlist with Live Prices
+GET http://127.0.0.1:8000/api/crypto/watchlist/
+Authorization: BearereyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzg5Mzk2MzE0LCJpYXQiOjE3ODkzOTQ1MTQsImp0aSI6ImYwYTc0ODkxMDIxYTQ1OTI4MTY4N2VlYTYxY2Y3ZTFkIiwidXNlcl9pZCI6IjMifQ.Gji94xnHo7rg7jf6FKLa5LGG8nAsaOI7-KpQhneiQvE
