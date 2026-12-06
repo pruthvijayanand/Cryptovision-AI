@@ -82,7 +82,7 @@ jobs:
 
       - name: Run backend tests
         run: python manage.py test
-        GNEWS_API_KEY: ""
+       
 
   frontend-build:
     name: Frontend Build
