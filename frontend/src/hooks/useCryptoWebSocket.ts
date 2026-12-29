@@ -1,7 +1,12 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const WS_URL = "ws://127.0.0.1:8000/ws/crypto/prices/";
+// Use the deployed WebSocket URL in production and localhost during development.
+const WS_URL =
+  import.meta.env.VITE_WS_BASE_URL
+    ? `${import.meta.env.VITE_WS_BASE_URL.replace(/\/$/, "")}/ws/crypto/prices/`
+    : "ws://127.0.0.1:8000/ws/crypto/prices/";
+
 const INITIAL_RETRY_MS = 1000;
 const MAX_RETRY_MS = 15000;
 
@@ -52,7 +57,6 @@ export function useCryptoWebSocket() {
       setConnected(true);
       setError(null);
 
-      // Restore the user's selected coins after reconnecting.
       socket.send(
         JSON.stringify({
           action: "subscribe",
