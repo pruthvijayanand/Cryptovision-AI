@@ -19,3 +19,8 @@ htmlcov/
 .idea/
 .vscode/
 .DS_Store
+
+
+# Django generated files
+backend/staticfiles/
+backend/media/
