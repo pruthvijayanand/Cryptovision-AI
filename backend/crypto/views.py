@@ -24,10 +24,20 @@ from .serializers import NotificationSerializer
 from .live_price_service import get_live_crypto_prices
 from rest_framework.permissions import IsAuthenticated
 from concurrent.futures import ThreadPoolExecutor
+from django.core.cache import cache
 
 class CryptoListView(APIView):
 
     def get(self, request):
+
+        cache_key = "crypto_market_list"
+        stale_cache_key = "crypto_market_list_stale"
+
+        # Return recently cached data
+        cached_data = cache.get(cache_key)
+
+        if cached_data:
+            return Response(cached_data)
 
         url = "https://api.coingecko.com/api/v3/coins/markets"
 
@@ -44,7 +54,7 @@ class CryptoListView(APIView):
             response = requests.get(
                 url,
                 params=params,
-                timeout=10
+                timeout=15
             )
 
             response.raise_for_status()
@@ -60,36 +70,43 @@ class CryptoListView(APIView):
                     "name": coin.get("name"),
                     "symbol": coin.get("symbol", "").upper(),
                     "image": coin.get("image"),
-
                     "current_price": coin.get("current_price"),
-
                     "price_change_24h": coin.get(
                         "price_change_percentage_24h"
                     ),
-
                     "market_cap": coin.get("market_cap"),
-
-                    "market_cap_rank": coin.get(
-                        "market_cap_rank"
-                    ),
-
+                    "market_cap_rank": coin.get("market_cap_rank"),
                     "total_volume": coin.get("total_volume")
                 })
 
-            return Response({
+            result = {
                 "status": "success",
                 "count": len(clean_data),
                 "data": clean_data
-            })
+            }
+
+            # Fresh cache: 2 minutes
+            cache.set(cache_key, result, 120)
+
+            # Backup cache: 24 hours
+            cache.set(stale_cache_key, result, 86400)
+
+            return Response(result)
 
         except requests.exceptions.RequestException as error:
+
+            # If CoinGecko fails, use previously saved data
+            stale_data = cache.get(stale_cache_key)
+
+            if stale_data:
+                return Response(stale_data)
 
             return Response(
                 {
                     "status": "error",
-                    "message": str(error)
+                    "message": "Market data is temporarily unavailable. Please try again later."
                 },
-                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+                status=status.HTTP_503_SERVICE_UNAVAILABLE
             )
 
 class CryptoDetailView(APIView):
